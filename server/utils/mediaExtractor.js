@@ -35,6 +35,9 @@ function extractMediaInfo(url, platform) {
   const runYtDlp = (useSession) =>
     new Promise((resolve, reject) => {
       const args = ['-m', 'yt_dlp', '-J', '--no-playlist', '--no-warnings'];
+      if (platform === 'youtube') {
+        args.push('--extractor-args', 'youtube:player_client=android,ios,web');
+      }
       if (useSession) {
         if (proxyUrl) args.push('--proxy', proxyUrl);
         if (fs.existsSync(cookiesFile)) {
