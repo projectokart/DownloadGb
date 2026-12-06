@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://downloadgb.com/sitemap.xml
+Sitemap: https://www.downloadgb.com/sitemap.xml
