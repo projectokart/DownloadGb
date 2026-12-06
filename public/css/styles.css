@@ -1,0 +1,122 @@
+
+
+/* --- Future Advertisement Empty Containers --- */
+.ad-container {
+  width: 100%;
+  max-width: 960px;
+  margin: 24px auto;
+  min-height: 0;
+}
+
+/* --- Why Use & How To Sections --- */
+.info-section {
+  width: 100%;
+  max-width: 1080px;
+  margin: 48px auto;
+  padding: 0 16px;
+}
+
+.info-heading {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.info-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface, #1f1f1f);
+  margin: 0 0 10px;
+}
+
+.text-accent {
+  color: var(--md-sys-color-primary, #0b57d0);
+}
+
+.info-subtitle {
+  font-size: 0.98rem;
+  color: var(--md-sys-color-on-surface-variant, #444746);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.55;
+}
+
+.info-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.info-card {
+  background: var(--md-sys-color-surface-container-low, #f8f9fa);
+  border: 1px solid var(--md-sys-color-outline-variant, #e0e3e7);
+  border-radius: 20px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.info-card h3 {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--md-sys-color-on-surface, #1f1f1f);
+}
+
+.info-card p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant, #444746);
+}
+
+.info-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(11, 87, 208, 0.1);
+  color: var(--md-sys-color-primary, #0b57d0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.step-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--md-sys-color-primary, #0b57d0);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 28px 16px 36px;
+  font-size: 0.88rem;
+  color: var(--md-sys-color-on-surface-variant, #444746);
+  border-top: 1px solid var(--md-sys-color-outline-variant, #e0e3e7);
+  margin-top: 40px;
+}
+
+@media (max-width: 820px) {
+  .info-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ads-section {
+  width: 100%;
+  max-width: 1080px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.ads-section .ad-slot {
+  width: 100%;
+  min-height: 0;
+}
