@@ -89,6 +89,58 @@ app.post('/api/analyze', async (req, res) => {
         }
         return res.json(result);
       } catch (mediaErr) {
+        if (detected.platform === 'youtube') {
+          const ytMatch = detected.url.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{11})/);
+          const videoId = ytMatch ? ytMatch[1] : null;
+          if (videoId) {
+            const pipedInstances = [
+              'https://pipedapi.kavin.rocks',
+              'https://pipedapi.adminforge.de',
+              'https://api.piped.private.coffee'
+            ];
+            for (const base of pipedInstances) {
+              try {
+                const pRes = await fetch(`${base}/streams/${videoId}`, { signal: AbortSignal.timeout(8000) });
+                if (!pRes.ok) continue;
+                const pData = await pRes.json();
+                const formats = [];
+                (pData.videoStreams || []).forEach((s) => {
+                  if (s.url && !s.videoOnly) {
+                    formats.push({
+                      url: s.url,
+                      ext: (s.format || 'mp4').toLowerCase(),
+                      resolution: s.quality || 'HD',
+                      kind: 'video+audio',
+                      sizeBytes: s.contentLength || null
+                    });
+                  }
+                });
+                (pData.audioStreams || []).slice(0, 2).forEach((s) => {
+                  if (s.url) {
+                    formats.push({
+                      url: s.url,
+                      ext: (s.format || 'm4a').toLowerCase(),
+                      resolution: 'Audio',
+                      kind: 'audio-only',
+                      sizeBytes: s.contentLength || null
+                    });
+                  }
+                });
+                if (formats.length > 0) {
+                  return res.json({
+                    type: 'media',
+                    platform: 'youtube',
+                    title: pData.title || 'YouTube Video',
+                    thumbnail: pData.thumbnailUrl || '',
+                    duration: pData.duration || null,
+                    uploader: pData.uploader || null,
+                    formats
+                  });
+                }
+              } catch {}
+            }
+          }
+        }
         if (detected.platform === 'snapchat' || detected.url.includes('snapchat.com')) {
           const snapRes = await fetch(detected.url, {
             headers: {
