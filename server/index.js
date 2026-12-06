@@ -1,6 +1,9 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
+const os = require('os');
+const { execFile } = require('child_process');
 const { Readable } = require('stream');
 
 const { detectUrlType } = require('./utils/detector');
@@ -240,6 +243,33 @@ app.get('/api/download', async (req, res) => {
 
     res.setHeader('Content-Type', contentType);
     res.setHeader('Content-Disposition', `attachment; filename="${safeName}"`);
+
+    const isSnapchatVideo = parsed.hostname.includes('sc-cdn.net') && contentType.includes('video');
+    if (isSnapchatVideo) {
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      const tmpIn = path.join(os.tmpdir(), `snap_in_${Date.now()}.mp4`);
+      const tmpOut = path.join(os.tmpdir(), `snap_out_${Date.now()}.mp4`);
+      fs.writeFileSync(tmpIn, buf);
+      const scriptPath = path.join(__dirname, '..', 'remove_snapchat_watermark_v2.py');
+      const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+
+      const cleaned = await new Promise((resolve) => {
+        execFile(pyBin, [scriptPath, tmpIn, tmpOut, '--fast'], { timeout: 120000 }, (err) => {
+          if (!err && fs.existsSync(tmpOut)) {
+            resolve(fs.readFileSync(tmpOut));
+          } else {
+            resolve(null);
+          }
+          try { fs.unlinkSync(tmpIn); } catch (_) {}
+          try { fs.unlinkSync(tmpOut); } catch (_) {}
+        });
+      });
+
+      const finalBuf = cleaned || buf;
+      res.setHeader('Content-Length', finalBuf.length);
+      return res.send(finalBuf);
+    }
+
     if (contentLength) {
       res.setHeader('Content-Length', contentLength);
     }
