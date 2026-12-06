@@ -36,7 +36,7 @@ function extractMediaInfo(url, platform) {
     new Promise((resolve, reject) => {
       const args = ['-m', 'yt_dlp', '-J', '--no-playlist', '--no-warnings'];
       if (platform === 'youtube') {
-        args.push('--extractor-args', 'youtube:player_client=android,ios,web');
+        args.push('--extractor-args', 'youtube:player_client=tv,web_embedded,android');
       }
       if (useSession) {
         if (proxyUrl) args.push('--proxy', proxyUrl);
