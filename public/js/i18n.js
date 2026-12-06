@@ -1,8 +1,8 @@
 (function () {
   const translations = {
     en: {
-      subtitle: 'Paste any URL, any website, any file, any video link like YouTube, Instagram, Snapchat, any type of video, image and download with DownloadGb.',
-      placeholder: 'Paste any video, image, PDF, file, or website URL...',
+      subtitle: 'Paste any Snapchat Spotlight, Story, or Video URL and download in HD MP4 without watermark using DownloadGb.',
+      placeholder: 'Paste any Snapchat Spotlight, Story, or Video URL...',
       whyTitle: 'Why Use DownloadGb',
       whySub: 'Save any video, story, reel, image, PDF, or file from YouTube, Instagram, Snapchat, X, and any website directly in your browser.',
       howTitle: 'How to Download with DownloadGb',
